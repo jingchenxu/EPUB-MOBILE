@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:path/path.dart' as p;
 
 import '../models/cloud_book.dart';
+import 'api_config.dart';
 import 'auth_service.dart';
 import 'storage_service.dart';
 
@@ -12,8 +13,9 @@ class CloudService {
   CloudService({
     AuthService? authService,
     StorageService? storageService,
-    this.baseUrl = 'http://10.0.2.2:8080',
-  })  : _authService = authService ?? AuthService(baseUrl: baseUrl),
+    String? baseUrl,
+  })  : baseUrl = ApiConfig.normalizeBaseUrl(baseUrl ?? ApiConfig.rawBaseUrl),
+        _authService = authService ?? AuthService(baseUrl: baseUrl),
         _storageService = storageService ?? StorageService();
 
   final AuthService _authService;

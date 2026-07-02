@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/book.dart';
 import '../models/cloud_book.dart';
+import '../services/api_config.dart';
 import '../services/auth_service.dart';
 import '../services/cloud_service.dart';
 import '../services/database_service.dart';
@@ -926,10 +927,12 @@ class _CloudCover extends StatelessWidget {
 
   String _coverUrl(String coverPath) {
     if (coverPath.startsWith('http://') || coverPath.startsWith('https://')) {
-      return coverPath.replaceFirst('localhost', '10.0.2.2');
+      return coverPath
+          .replaceFirst(RegExp(r'https?://localhost(?::\d+)?'), ApiConfig.baseUrl)
+          .replaceFirst(RegExp(r'https?://10\.0\.2\.2(?::\d+)?'), ApiConfig.baseUrl);
     }
     final normalized = coverPath.startsWith('/') ? coverPath : '/$coverPath';
-    return 'http://10.0.2.2:8080$normalized';
+    return '${ApiConfig.baseUrl}$normalized';
   }
 }
 

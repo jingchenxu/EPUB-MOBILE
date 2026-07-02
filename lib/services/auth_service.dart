@@ -5,6 +5,8 @@ import 'dart:typed_data';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'api_config.dart';
+
 class AuthSession {
   const AuthSession({
     required this.token,
@@ -34,7 +36,8 @@ class AuthSession {
 }
 
 class AuthService {
-  AuthService({this.baseUrl = 'http://10.0.2.2:8080'});
+  AuthService({String? baseUrl})
+      : baseUrl = ApiConfig.normalizeBaseUrl(baseUrl ?? ApiConfig.rawBaseUrl);
 
   final String baseUrl;
   String? _captchaCookie;
